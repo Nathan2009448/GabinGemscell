@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GemsCell — Kartu Stempel Digital</title>
+  <meta name="theme-color" content="#f7eed8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="page">
+
+  <!-- ===== HALAMAN PELANGGAN ===== -->
+  <div id="viewCard">
+    <header class="topbar">
+      <a class="brand" href="#"><svg><use href="#gem"/></svg>GemsCell <span class="heart">&#10084;</span></a>
+      <a class="pill" href="#kasir"><svg><use href="#i-store"/></svg>Kasir</a>
+    </header>
+
+    <section class="hero">
+      <div class="sign">
+        <h2>Langkah kecil, untuk rasa besar bersama GemsCell <span style="font-size:.9em">&#10084;</span></h2>
+        <span class="post"></span>
+      </div>
+      <form class="card" id="checkForm" autocomplete="off">
+        <div class="eyebrow">Cek kartu stempelmu</div>
+        <label for="phone" style="margin-top:8px">Masukkan nomor HP yang kamu berikan ke kasir saat membeli.</label>
+        <div class="check-row">
+          <input id="phone" type="tel" inputmode="numeric" placeholder="08xxxxxxxxxx" maxlength="16" required>
+          <button class="btn" type="submit"><svg><use href="#i-search"/></svg>Cek</button>
+        </div>
+        <div class="msg" id="checkMsg" role="status"></div>
+      </form>
+    </section>
+
+    <section class="card" id="stampCard">
+      <svg class="corner-spark tl"><use href="#spark"/></svg>
+      <svg class="corner-spark br"><use href="#spark"/></svg>
+      <div class="stamp-head">
+        <div><div class="eyebrow">Kartu Stempel</div><h2 class="title">Kartu Stempel Digital</h2></div>
+        <div class="counter"><span id="count">0</span><small>/10</small></div>
+      </div>
+      <div class="holder" id="holder"></div>
+      <div class="stamps" id="stamps"></div>
+      <div class="reward-banner" id="rewardBanner">&#127881; Selamat! Kartumu penuh — tukarkan 1 Gabin (Classic) gratis ke kasir.</div>
+      <p class="stamp-note" id="stampNote">Masukkan nomor HP di atas untuk melihat stempelmu.</p>
+    </section>
+
+    <section class="info">
+      <div class="sign variants">
+        <h3>Varian Gabin:</h3>
+        <div class="vrow"><svg><use href="#gem"/></svg><span class="nm">Classic</span><span class="pr">Rp10.000</span></div>
+        <div class="vrow"><svg><use href="#gem"/></svg><span class="nm">Premium</span><span class="pr">Rp12.000</span></div>
+        <div class="vrow"><svg><use href="#gem"/></svg><span class="nm">Special Edition</span><span class="pr">Rp13.000</span></div>
+        <span class="post"></span>
+      </div>
+      <div class="card steps">
+        <div class="step"><span class="ic"><svg><use href="#i-bag"/></svg></span><span>1 pembelian = 1 stempel</span></div>
+        <div class="step"><span class="ic"><svg><use href="#i-star"/></svg></span><span>Kumpulkan 10 stempel untuk 1 gabin gratis!</span></div>
+        <div class="step"><span class="ic"><svg><use href="#i-info"/></svg></span><span>Hadiah berlaku untuk semua varian. Untuk varian Premium &amp; Special Edition, akan dikenakan biaya selisih harga.</span></div>
+      </div>
+      <div class="sign dark prize">
+        <div class="lab"><svg><use href="#i-gift"/></svg>Hadiah:</div>
+        <div class="sub">1 Gabin (Classic)</div>
+        <div class="big">GRATIS!</div>
+        <span class="post"></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== LOGIN KASIR ===== -->
+  <section id="viewLogin" class="login-wrap" hidden>
+    <header class="topbar">
+      <a class="brand" href="#"><svg><use href="#gem"/></svg>Meja Kasir</a>
+      <a class="pill" href="#"><svg><use href="#i-home"/></svg>Kartu</a>
+    </header>
+    <form class="card" id="loginForm" autocomplete="off">
+      <svg class="corner-spark tl"><use href="#spark"/></svg>
+      <div class="eyebrow">Khusus kasir</div>
+      <h2 class="title">Masuk</h2>
+      <label for="pw">Password kasir</label>
+      <input id="pw" type="password" placeholder="Masukkan password" required>
+      <div class="msg" id="loginMsg" role="status"></div>
+      <button class="btn block" type="submit" style="margin-top:8px">Masuk</button>
+    </form>
+  </section>
+
+  <!-- ===== MEJA KASIR ===== -->
+  <section id="viewCashier" hidden>
+    <header class="topbar">
+      <a class="brand" href="#"><svg><use href="#gem"/></svg>Meja Kasir</a>
+      <div class="top-actions">
+        <a class="pill" href="#"><svg><use href="#i-home"/></svg>Kartu</a>
+        <button class="pill" id="logoutBtn" type="button"><svg><use href="#i-out"/></svg>Keluar</button>
+      </div>
+    </header>
+    <div class="cashier-grid">
+      <form class="card" id="stampForm" autocomplete="off">
+        <div class="eyebrow">1 pembelian = 1 stempel</div>
+        <h2 class="title">Beri Stempel</h2>
+        <label for="sPhone">Nomor HP pembeli</label>
+        <input id="sPhone" type="tel" inputmode="numeric" placeholder="08xxxxxxxxxx" maxlength="16" required>
+        <label for="sName">Nama <small>(opsional, untuk pembeli baru)</small></label>
+        <input id="sName" type="text" placeholder="Nama pembeli" maxlength="40">
+        <label>Varian yang dibeli</label>
+        <div class="variant-pick">
+          <div class="vopt"><input type="radio" name="variant" id="v1" value="classic" checked><label for="v1"><svg><use href="#gem"/></svg>Classic<span class="p">Rp10.000</span></label></div>
+          <div class="vopt"><input type="radio" name="variant" id="v2" value="premium"><label for="v2"><svg><use href="#gem"/></svg>Premium<span class="p">Rp12.000</span></label></div>
+          <div class="vopt"><input type="radio" name="variant" id="v3" value="special"><label for="v3"><svg><use href="#gem"/></svg>Special Edition<span class="p">Rp13.000</span></label></div>
+        </div>
+        <div class="msg" id="stampMsg" role="status"></div>
+        <button class="btn block" id="stampBtn" type="submit" style="margin-top:8px"><svg><use href="#i-stamp"/></svg>Beri 1 Stempel</button>
+      </form>
+
+      <div class="card" id="detailCard">
+        <div class="empty" id="detailEmpty">Beri stempel atau pilih pembeli dari daftar untuk melihat kartunya.</div>
+        <div id="detail" hidden>
+          <div class="stamp-head" style="padding-left:0">
+            <div><div class="eyebrow">Kartu pembeli</div><h2 class="title" id="dName"></h2><div class="mini-sub" id="dPhone"></div></div>
+            <div class="counter"><span id="dCount">0</span><small>/10</small></div>
+          </div>
+          <div class="stamps" id="dStamps"></div>
+          <div class="msg" id="redeemMsg" role="status"></div>
+          <button class="btn gold block" id="redeemBtn" type="button" hidden><svg><use href="#i-gift"/></svg>Tukarkan Hadiah (1 Gabin Classic)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tbl-head">
+          <h3><svg width="18" height="18"><use href="#i-users"/></svg>Semua Pembeli <span class="count" id="total">(0)</span></h3>
+          <input class="search" id="q" type="search" placeholder="Cari nama / nomor HP">
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Pembeli</th><th>Stempel</th><th>Hadiah</th><th>Terakhir</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="rowsEmpty">Belum ada pembeli.</div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Cadangan data</div>
+        <p style="font-size:.82rem;color:var(--ink-soft);margin:6px 0 12px">Data tersimpan di browser ini. Unduh cadangan secara berkala.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="pill" id="exportBtn" type="button">Unduh cadangan</button>
+          <button class="pill" id="importBtn" type="button">Pulihkan dari file</button>
+          <input type="file" id="importFile" accept="application/json" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
